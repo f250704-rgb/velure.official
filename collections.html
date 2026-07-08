@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Collections — Velure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .page-hero {
+      padding: 10rem 3rem 4rem;
+      background: linear-gradient(135deg, #1a0f05 0%, #0d0d0d 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08), transparent 70%);
+    }
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      position: relative;
+    }
+    .page-hero-title em { font-style: italic; color: var(--champagne); }
+    .page-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+    }
+    .filter-bar {
+      background: var(--dark);
+      padding: 1.2rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.1);
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .filter-btn {
+      padding: 0.45rem 1.2rem;
+      border: 1px solid rgba(201,169,110,0.2);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: rgba(201,169,110,0.05);
+    }
+    .products-section {
+      padding: 4rem 3rem;
+      background: var(--black);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .product-card {
+      background: var(--card);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .product-card:hover { transform: translateY(-4px); }
+    .product-img-wrap {
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+    .product-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold); color: var(--black);
+      font-size: 0.6rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+    }
+    .product-info { padding: 1.2rem; }
+    .product-category {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--offwhite);
+      margin-bottom: 0.5rem;
+    }
+    .product-price { font-size: 0.88rem; color: var(--champagne); }
+    .old-price {
+      text-decoration: line-through;
+      color: var(--muted);
+      margin-right: 0.5rem;
+      font-size: 0.78rem;
+    }
+    .product-actions {
+      padding: 0 1.2rem 1.2rem;
+      display: flex; gap: 0.6rem;
+    }
+    .add-cart-btn {
+      flex: 1; padding: 0.7rem;
+      background: var(--gold); color: var(--black);
+      border: none; font-family: var(--sans);
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .add-cart-btn:hover { background: var(--champagne); }
+    .wishlist-btn {
+      padding: 0.7rem 1rem;
+      border: 1px solid rgba(201,169,110,0.3);
+      background: transparent; color: var(--champagne);
+      font-size: 1rem; cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .wishlist-btn:hover { border-color: var(--gold); }
+    .no-products {
+      grid-column: span 3;
+      text-align: center;
+      padding: 4rem;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+    @media (max-width: 900px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .filter-bar { padding: 1rem 1.5rem; }
+      .products-section { padding: 3rem 1.5rem; }
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+      .no-products { grid-column: span 2; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .no-products { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">VELUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html" class="active">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html">Cart <span id="cart-count">0</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="section-label">SS 2026</p>
+  <h1 class="page-hero-title">Our <em>Collections</em></h1>
+  <p class="page-hero-sub">Timeless pieces crafted for the quietly confident</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="filterProducts('all', event)">All</button>
+  <button class="filter-btn" onclick="filterProducts('evening', event)">Evening Wear</button>
+  <button class="filter-btn" onclick="filterProducts('casual', event)">Casual Luxe</button>
+  <button class="filter-btn" onclick="filterProducts('formal', event)">Formal</button>
+  <button class="filter-btn" onclick="filterProducts('summer', event)">Summer</button>
+  <button class="filter-btn" onclick="filterProducts('accessories', event)">Accessories</button>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">VELUR<span>E</span></p>
+      <p class="footer-tagline">Clothing that reveals who you are. Crafted with intention, worn with quiet confidence.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Collections</p>
+      <ul>
+        <li><a href="collections.html">New Arrivals</a></li>
+        <li><a href="collections.html">Evening Wear</a></li>
+        <li><a href="collections.html">Casual Luxe</a></li>
+        <li><a href="collections.html">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="about.html">Sustainability</a></li>
+        <li><a href="contact.html">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Support</p>
+      <ul>
+        <li><a href="contact.html">Size Guide</a></li>
+        <li><a href="contact.html">Shipping & Returns</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velure. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+
+// ═══════════════════════════════════════════
+// ✏️ SIRF YAHAN PRODUCTS ADD/EDIT KARO
+// ═══════════════════════════════════════════
+const products = [
+  {
+    id: 'p1',
+    name: 'Obsidian Drape Gown',
+    category: 'evening',
+    price: 18500,
+    oldPrice: null,
+    image: 'images/product1.jpg',
+    badge: 'New'
+  },
+  {
+    id: 'p2',
+    name: 'Ivory Silk Blouse',
+    category: 'casual',
+    price: 8900,
+    oldPrice: null,
+    image: 'images/product2.jpg',
+    badge: 'Bestseller'
+  },
+  {
+    id: 'p3',
+    name: 'Dusk Tailored Blazer',
+    category: 'formal',
+    price: 12500,
+    oldPrice: 15000,
+    image: 'images/product3.jpg',
+    badge: null
+  },
+  {
+    id: 'p4',
+    name: 'Velvet Resort Dress',
+    category: 'summer',
+    price: 11200,
+    oldPrice: null,
+    image: 'images/product4.jpg',
+    badge: 'New'
+  },
+  {
+    id: 'p5',
+    name: 'Golden Hour Clutch',
+    category: 'accessories',
+    price: 6500,
+    oldPrice: null,
+    image: 'images/product5.jpg',
+    badge: null
+  },
+  {
+    id: 'p6',
+    name: 'Noir Evening Coat',
+    category: 'evening',
+    price: 22000,
+    oldPrice: null,
+    image: 'images/product6.jpg',
+    badge: 'Limited'
+  },
+  {
+    id: 'p7',
+    name: 'Champagne Linen Set',
+    category: 'casual',
+    price: 13800,
+    oldPrice: null,
+    image: 'images/product7.jpg',
+    badge: null
+  },
+  {
+    id: 'p8',
+    name: 'Velure Signature Suit',
+    category: 'formal',
+    price: 28500,
+    oldPrice: null,
+    image: 'images/product8.jpg',
+    badge: 'Bestseller'
+  },
+  {
+    id: 'p9',
+    name: 'Velure Silk Scarf',
+    category: 'accessories',
+    price: 4200,
+    oldPrice: null,
+    image: 'images/product9.jpg',
+    badge: null
+  },
+  {
+    id: 'p10',
+    name: 'Saffron Kurta Set',
+    category: 'summer',
+    price: 9800,
+    oldPrice: null,
+    image: 'images/product10.jpg',
+    badge: 'New'
+  },
+  {
+    id: 'p11',
+    name: 'Pearl Formal Gown',
+    category: 'formal',
+    price: 26500,
+    oldPrice: 32000,
+    image: 'images/product11.jpg',
+    badge: 'Limited'
+  },
+  {
+    id: 'p12',
+    name: 'Emerald Kurta',
+    category: 'casual',
+    price: 10000,
+    oldPrice: null,
+    image: 'images/product12.jpg',
+    badge: 'New'
+  },
+  {
+    id: 'p13',
+    name: 'Rose Evening Suit',
+    category: 'evening',
+    price: 11000,
+    oldPrice: null,
+    image: 'images/product13.jpg',
+    badge: null
+  },
+  {
+    id: 'p14',
+    name: 'Midnight Blue Dress',
+    category: 'formal',
+    price: 15500,
+    oldPrice: 18000,
+    image: 'images/product14.jpg',
+    badge: 'New'
+  },
+  {
+    id: 'p15',
+    name: 'Blush Summer Set',
+    category: 'summer',
+    price: 8500,
+    oldPrice: null,
+    image: 'images/product15.jpg',
+    badge: null
+  },
+{
+  id: 'p16',
+  name: 'lawn 3 piece',
+  category: 'evening',
+  price: 18000,
+  oldPrice: null,
+  image: 'images/product16.jpg',
+  badge: 'sold out'
+},
+{
+  id: 'p17',
+  name: 'lawn 2 piece',
+  category: 'Casual Luxe',
+  price: 12000,
+  oldPrice: null,
+  image: 'images/product17.jpg',
+  badge: 'limited'
+},
+{
+  id: 'p18',
+  name: 'lawn 2 piece',
+  category: 'Formal',
+  price: 16000,
+  oldPrice: null,
+  image: 'images/product18.jpg',
+  badge: 'New'
+},
+{
+  id: 'p19',
+  name: 'lawn 3 piece',
+  category: 'Formal',
+  price: 12000,
+  oldPrice: null,
+  image: 'images/product19.jpg',
+  badge: 'limited'
+},
+{
+  id: 'p20',
+  name: 'cotton 2 piece',
+  category: 'Formal',
+  price: 11000,
+  oldPrice: null,
+  image: 'images/product20.jpg',
+  badge: 'New'
+},
+{
+  id: 'p21',
+  name: 'khadar 2 piece',
+  category: 'Formal',
+  price: 12000,
+  oldPrice: null,
+  image: 'images/product21.jpg',
+  badge: 'New'
+},
+{
+  id: 'p22',
+  name: 'lawn 3 piece',
+  category: 'Formal',
+  price: 17000,
+  oldPrice: null,
+  image: 'images/product22.jpg',
+  badge: 'New'
+},
+{
+  id: 'p23',
+  name: 'lawn embroided 2 piece',
+  category: 'Formal',
+  price: 16000,
+  oldPrice: null,
+  image: 'images/product23.jpg',
+  badge: 'New'
+},
+{
+  id: 'p24',
+  name: 'lawn 2 piece',
+  category: 'Formal',
+  price: 16000,
+  oldPrice: null,
+  image: 'images/product24.jpg',
+  badge: 'New'
+},
+{
+  id: 'p25',
+  name: 'silk 2 piece',
+  category: 'Formal',
+  price: 14000,
+  oldPrice: null,
+  image: 'images/product25.jpg',
+  badge: 'New'
+},
+  // ── NAI PRODUCT ADD KARNI HO TO YAHAN COPY PASTE KARO ──
+  // {
+  //   id: 'p16',
+  //   name: 'Apna Product Naam',
+  //   category: 'evening',   // evening/casual/formal/summer/accessories
+  //   price: 12000,
+  //   oldPrice: null,        // Sale price ho to purana price likho, nahi to null
+  //   image: 'images/product16.jpg',
+  //   badge: 'New'           // New/Bestseller/Limited ya null
+  // },
+
+];
+// ═══════════════════════════════════════════
+
+// ── PRODUCTS RENDER ──
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'all'
+    ? products
+    : products.filter(p => p.category === filter);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '<div class="no-products">Is category mein koi product nahi hai</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+<div class="product-card" data-category="${p.category}" onclick="window.location='product.html?id=${p.id}'">
+      <div class="product-img-wrap">
+        <img src="${p.image}" alt="${p.name}"
+             onerror="this.style.display='none';this.parentElement.style.background='#1a1a1a';this.parentElement.style.minHeight='300px'"/>
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      </div>
+      <div class="product-info">
+        <p class="product-category">${getCategoryLabel(p.category)}</p>
+        <p class="product-name">${p.name}</p>
+        <p class="product-price">
+          ${p.oldPrice ? `<span class="old-price">PKR ${p.oldPrice.toLocaleString()}</span>` : ''}
+          PKR ${p.price.toLocaleString()}
+        </p>
+      </div>
+      <div class="product-actions">
+        <button class="add-cart-btn"
+          onclick="addToCart('${p.id}', '${p.name}', ${p.price}, '${p.image}')">
+          Add to Cart
+        </button>
+        <button class="wishlist-btn">♡</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Category label
+function getCategoryLabel(cat) {
+  const labels = {
+    evening: 'Evening Wear',
+    casual: 'Casual Luxe',
+    formal: 'Formal',
+    summer: 'Summer',
+    accessories: 'Accessories'
+  };
+  return labels[cat] || cat;
+}
+
+// ── FILTER ──
+function filterProducts(category, event) {
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+  renderProducts(category);
+}
+
+// Page load
+renderProducts();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Velure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 10rem 3rem 4rem;
+      background: linear-gradient(135deg, #1a0f05 0%, #0d0d0d 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08), transparent 70%);
+    }
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      position: relative;
+    }
+    .page-hero-title em { font-style: italic; color: var(--champagne); }
+    .page-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+    }
+
+    /* ── CONTACT SECTION ── */
+    .contact-section {
+      padding: 6rem 3rem;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* ── LEFT INFO ── */
+    .contact-info-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .contact-info-title em { font-style: italic; color: var(--champagne); }
+    .contact-info-body {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .contact-detail-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-detail-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .contact-detail-value {
+      font-size: 0.85rem;
+      color: var(--champagne);
+      line-height: 1.6;
+    }
+
+    .contact-socials {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .social-btn {
+      padding: 0.6rem 1.2rem;
+      border: 1px solid rgba(201,169,110,0.2);
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .social-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ── RIGHT FORM ── */
+    .contact-form-wrap {
+      background: var(--card);
+      padding: 3rem;
+    }
+    .contact-form-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      padding: 0.85rem 1rem;
+      background: var(--dark);
+      border: 1px solid rgba(201,169,110,0.12);
+      color: var(--champagne);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(201,169,110,0.25); }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus { border-color: var(--gold); }
+    .form-textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+    .form-select option { background: var(--dark); }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 1.2rem;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--champagne); }
+
+    /* ── SUCCESS MESSAGE ── */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+    .form-success.show { display: block; }
+    .form-success-icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .form-success-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 0.5rem;
+    }
+    .form-success-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── FAQ ── */
+    .faq-section {
+      padding: 6rem 3rem;
+      background: var(--dark);
+    }
+    .faq-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .faq-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--offwhite);
+    }
+    .faq-title em { font-style: italic; color: var(--champagne); }
+
+    .faq-list {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(201,169,110,0.1);
+    }
+    .faq-question {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.4rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: left;
+    }
+    .faq-question-text {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--champagne);
+    }
+    .faq-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+      transition: transform 0.3s;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.8;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 1.4rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .contact-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 4rem 1.5rem;
+      }
+      .contact-form-wrap { padding: 2rem 1.5rem; }
+      .faq-section { padding: 4rem 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">VELUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html">Cart <span id="cart-count">0</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="section-label">We'd Love to Hear From You</p>
+  <h1 class="page-hero-title">Get in <em>Touch</em></h1>
+  <p class="page-hero-sub">Our team is here to help — reach out anytime</p>
+</div>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+
+  <!-- LEFT: INFO -->
+  <div class="contact-info">
+    <p class="section-label">Contact Info</p>
+    <h2 class="contact-info-title">Let's start a <em>conversation</em></h2>
+    <p class="contact-info-body">Whether you have a question about sizing, an order, or just want to say hello — we are always happy to hear from you. We typically respond within 24 hours.</p>
+
+    <div class="contact-details">
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">✉</div>
+        <div>
+          <p class="contact-detail-label">Email</p>
+          <p class="contact-detail-value">ramiza100rb@gmail.com<br>support@velure.pk</p>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">☎</div>
+        <div>
+          <p class="contact-detail-label">Phone</p>
+          <p class="contact-detail-value">+92 3496393268<br>Mon–Sat, 10am–7pm</p>
+        </div>
+      </div>
+      <div class="contact-detail-item">
+        <div class="contact-detail-icon">◎</div>
+        <div>
+          <p class="contact-detail-label">Atelier</p>
+          <p class="contact-detail-value">12 Fashion Street, Gulberg III<br>Lahore, Pakistan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-socials">
+      <a href="#" class="social-btn">Instagram</a>
+      <a href="#" class="social-btn">TikTok</a>
+    </div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-form-wrap">
+    <h3 class="contact-form-title">Send us a Message</h3>
+
+    <div id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="firstName" placeholder="Aisha" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="lastName" placeholder="Khan" />
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="email" placeholder="aisha@email.com" />
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Subject</label>
+          <select class="form-select" id="subject">
+            <option value="">Select a topic</option>
+            <option>Order Inquiry</option>
+            <option>Size Guide</option>
+            <option>Shipping & Returns</option>
+            <option>Product Question</option>
+            <option>Wholesale / Partnership</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" id="message" placeholder="Aapka message yahan likhein..."></textarea>
+        </div>
+      </div>
+
+      <button class="submit-btn" onclick="submitForm()">Send Message</button>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="form-success" id="formSuccess">
+      <div class="form-success-icon">✓</div>
+      <p class="form-success-title">Message has been sent!</p>
+      <p class="form-success-text">
+        Thanks! your message has been received.<br>
+        We will respond in 24 hours!
+      </p>
+    </div>
+  </div>
+
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <div class="faq-header">
+    <p class="section-label">Common Questions</p>
+    <h2 class="faq-title">Frequently Asked <em>Questions</em></h2>
+  </div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">How long does delivery take?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+       We deliver across Pakistan within 5-6 working days. Deliveries to Karachi, Lahore, and Islamabad usually take 7 working days, while deliveries to other cities typically take 8-9 working days.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Can I return or exchange my order?</span>kta haispan>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+Yes! You can return or exchange your order within 7 days of delivery. The product must be unworn and in its original packaging. Return shipping charges will be the customer's responsibility.
+      </div>
+    </div>
+
+  
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <span class="faq-question-text">Is Cash on Delivery (COD) available?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+      Yes! We accept Cash on Delivery (COD), Easypaisa,and JazzCash. Simply choose your preferred payment method at checkout.
+      </div>
+    </div>
+
+  
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">VELUR<span>E</span></p>
+      <p class="footer-tagline">Clothing that reveals who you are. Crafted with intention, worn with quiet confidence.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Collections</p>
+      <ul>
+        <li><a href="collections.html">New Arrivals</a></li>
+        <li><a href="collections.html">Evening Wear</a></li>
+        <li><a href="collections.html">Casual Luxe</a></li>
+        <li><a href="collections.html">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="about.html">Sustainability</a></li>
+        <li><a href="contact.html">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Support</p>
+      <ul>
+        <li><a href="contact.html">Size Guide</a></li>
+        <li><a href="contact.html">Shipping & Returns</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velure. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  // ── FORM SUBMIT ──
+  function submitForm() {
+    const firstName = document.getElementById('firstName').value;
+    const lastName  = document.getElementById('lastName').value;
+    const email     = document.getElementById('email').value;
+    const subject   = document.getElementById('subject').value;
+    const message   = document.getElementById('message').value;
+
+    if (!firstName || !lastName || !email || !subject || !message) {
+      alert('Please sab fields fill karein!');
+      return;
+    }
+
+    if (!email.includes('@')) {
+      alert('Please sahi email address daalen!');
+      return;
+    }
+
+    // Success show karo
+    document.getElementById('contactForm').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+
+  // ── FAQ TOGGLE ──
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+
+    // Sab band karo
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+
+    // Agar band tha toh kholo
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

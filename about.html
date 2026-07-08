@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Velure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 10rem 3rem 4rem;
+      background: linear-gradient(135deg, #1a0f05 0%, #0d0d0d 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08), transparent 70%);
+    }
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      position: relative;
+    }
+    .page-hero-title em { font-style: italic; color: var(--champagne); }
+    .page-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+    }
+
+    /* ── STORY SECTION ── */
+    .story-section {
+      padding: 6rem 3rem;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .story-visual {
+      position: relative;
+    }
+    .story-box {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #211608, #1a1a1a, #2d2210);
+      position: relative;
+      overflow: hidden;
+    }
+    .story-box::before {
+      content: 'V';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--serif);
+      font-size: 20rem;
+      font-weight: 300;
+      color: rgba(201,169,110,0.05);
+      line-height: 1;
+    }
+    .story-box::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid rgba(201,169,110,0.12);
+    }
+    .story-tag {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--gold);
+      color: var(--black);
+      padding: 1.2rem 1.5rem;
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.2;
+    }
+    .story-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      line-height: 1.2;
+      color: var(--offwhite);
+      margin-bottom: 1.8rem;
+    }
+    .story-title em { font-style: italic; color: var(--champagne); }
+    .story-body {
+      font-size: 0.88rem;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    /* ── STATS ── */
+    .stats-section {
+      background: var(--dark);
+      padding: 5rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-item {
+      padding: 2rem;
+      border: 1px solid rgba(201,169,110,0.08);
+      transition: background 0.3s;
+    }
+    .stat-item:hover { background: rgba(201,169,110,0.04); }
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── VALUES ── */
+    .values-section {
+      padding: 6rem 3rem;
+      background: var(--black);
+    }
+    .values-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .values-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--offwhite);
+    }
+    .values-title em { font-style: italic; color: var(--champagne); }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .value-card {
+      background: var(--card);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(201,169,110,0.08);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .value-card:hover {
+      border-color: rgba(201,169,110,0.25);
+      transform: translateY(-4px);
+    }
+    .value-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+      color: var(--gold);
+    }
+    .value-name {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--offwhite);
+      margin-bottom: 0.8rem;
+    }
+    .value-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    /* ── TEAM ── */
+    .team-section {
+      padding: 6rem 3rem;
+      background: var(--dark);
+    }
+    .team-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    .team-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--offwhite);
+    }
+    .team-title em { font-style: italic; color: var(--champagne); }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .team-card {
+      text-align: center;
+    }
+    .team-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      background: linear-gradient(145deg, #211608, #1a1a1a, #2d2210);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .team-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid rgba(201,169,110,0.1);
+    }
+    .team-img span {
+      font-family: var(--serif);
+      font-size: 4rem;
+      color: rgba(201,169,110,0.15);
+    }
+    .team-name {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--offwhite);
+      margin-bottom: 0.3rem;
+    }
+    .team-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── CTA ── */
+    .about-cta {
+      background: var(--card);
+      padding: 6rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-cta::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.06), transparent 70%);
+    }
+    .about-cta-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .about-cta-title em { font-style: italic; color: var(--champagne); }
+    .about-cta-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .about-cta-btns {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .story-section { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+      .stats-section { grid-template-columns: repeat(2, 1fr); padding: 3rem 1.5rem; }
+      .values-section { padding: 4rem 1.5rem; }
+      .values-grid { grid-template-columns: 1fr; }
+      .team-section { padding: 4rem 1.5rem; }
+      .team-grid { grid-template-columns: 1fr; }
+      .about-cta { padding: 4rem 1.5rem; }
+      .about-cta-btns { flex-direction: column; align-items: center; }
+    }
+    @media (max-width: 600px) {
+      .stats-section { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">VELUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html">Cart <span id="cart-count">0</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="section-label">Our Journey</p>
+  <h1 class="page-hero-title">About <em>Velure</em></h1>
+  <p class="page-hero-sub">A story of craft, intention, and quiet luxury</p>
+</div>
+
+<!-- STORY -->
+<section class="story-section">
+  <div class="story-visual">
+    <div class="story-box" style="padding:0;overflow:hidden;">
+  <img src="images/product6.jpg"
+       style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;"
+       alt="Velure Story"/>
+</div>
+    <div class="story-tag">Est.<br>2018</div>
+  </div>
+  <div class="story-text">
+    <p class="section-label">Our Story</p>
+    <h2 class="story-title">Born from a love of <em>fabric and feeling</em></h2>
+    <p class="story-body">Velure was founded in 2018 with a single belief — that clothing should do more than cover. It should reveal. It should speak before you do. It should make you feel at home in your own skin.</p>
+    <p class="story-body">What began as a small atelier in Lahore has grown into a brand worn by women across Pakistan who refuse to compromise between comfort and elegance. Every piece we create carries the fingerprints of the artisans who made it.</p>
+    <p class="story-body">We source only from ethical mills, work only with skilled hands, and design only what we believe will outlast the season it was made for.</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stat-item">
+    <p class="stat-num">8+</p>
+    <p class="stat-label">Years of Craft</p>
+  </div>
+  <div class="stat-item">
+    <p class="stat-num">42</p>
+    <p class="stat-label">Signature Fabrics</p>
+  </div>
+  <div class="stat-item">
+    <p class="stat-num">100%</p>
+    <p class="stat-label">Ethically Made</p>
+  </div>
+  <div class="stat-item">
+    <p class="stat-num">12K+</p>
+    <p class="stat-label">Happy Customers</p>
+  </div>
+</div>
+
+<!-- VALUES -->
+<section class="values-section">
+  <div class="values-header">
+    <p class="section-label">What We Stand For</p>
+    <h2 class="values-title">Our <em>Core Values</em></h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card">
+      <div class="value-icon">◇</div>
+      <p class="value-name">Craft First</p>
+      <p class="value-desc">Every piece begins with hours of careful design and ends with the hands of skilled artisans. We never rush the process because we believe the process is the product.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">↺</div>
+      <p class="value-name">Sustainability</p>
+      <p class="value-desc">We are committed to responsible sourcing, zero-waste production targets, and packaging that returns to the earth. Fashion should never cost the planet.</p>
+    </div>
+    <div class="value-card">
+      <div class="value-icon">⊕</div>
+      <p class="value-name">Timelessness</p>
+      <p class="value-desc">We do not design for trends. We design for moments — the ones that matter, the ones you remember, the ones where you want to feel completely yourself.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CTA -->
+<section class="about-cta">
+  <h2 class="about-cta-title">Ready to <em>feel Velure?</em></h2>
+  <p class="about-cta-sub">Explore our latest collection and find your next favourite piece</p>
+  <div class="about-cta-btns">
+    <a href="collections.html" class="btn-primary">Shop Collections</a>
+    <a href="contact.html" class="btn-ghost">Get in Touch</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">VELUR<span>E</span></p>
+      <p class="footer-tagline">Clothing that reveals who you are. Crafted with intention, worn with quiet confidence.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Collections</p>
+      <ul>
+        <li><a href="collections.html">New Arrivals</a></li>
+        <li><a href="collections.html">Evening Wear</a></li>
+        <li><a href="collections.html">Casual Luxe</a></li>
+        <li><a href="collections.html">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="about.html">Sustainability</a></li>
+        <li><a href="contact.html">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Support</p>
+      <ul>
+        <li><a href="contact.html">Size Guide</a></li>
+        <li><a href="contact.html">Shipping & Returns</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velure. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

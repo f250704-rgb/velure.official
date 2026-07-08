@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart — Velure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 10rem 3rem 4rem;
+      background: linear-gradient(135deg, #1a0f05 0%, #0d0d0d 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08), transparent 70%);
+    }
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      position: relative;
+    }
+    .page-hero-title em { font-style: italic; color: var(--champagne); }
+    .page-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+    }
+
+    /* ── CART SECTION ── */
+    .cart-section {
+      padding: 4rem 3rem;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── CART ITEMS ── */
+    .cart-items-title {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(201,169,110,0.08);
+    }
+
+    .cart-item-img {
+      width: 100px; height: 120px;
+      background: var(--card);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 2rem;
+      color: rgba(201,169,110,0.3);
+      flex-shrink: 0;
+    }
+
+    .cart-item-details {}
+    .cart-item-category {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .cart-item-name {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--offwhite);
+      margin-bottom: 0.5rem;
+    }
+    .cart-item-price {
+      font-size: 0.88rem;
+      color: var(--champagne);
+      margin-bottom: 1rem;
+    }
+
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid rgba(201,169,110,0.2);
+      width: fit-content;
+    }
+    .qty-btn {
+      width: 32px; height: 32px;
+      background: transparent;
+      border: none;
+      color: var(--champagne);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .qty-btn:hover { background: rgba(201,169,110,0.1); }
+    .qty-display {
+      width: 40px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.82rem;
+      color: var(--champagne);
+      border-left: 1px solid rgba(201,169,110,0.2);
+      border-right: 1px solid rgba(201,169,110,0.2);
+    }
+
+    .cart-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    .cart-item-total {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .remove-btn:hover { color: #e74c3c; }
+
+    /* ── EMPTY CART ── */
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .empty-cart-icon {
+      font-size: 4rem;
+      opacity: 0.2;
+      margin-bottom: 1.5rem;
+    }
+    .empty-cart-text {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+    .empty-cart-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* ── ORDER SUMMARY ── */
+    .order-summary {
+      background: var(--card);
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+    .summary-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .summary-row.total {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--champagne);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(201,169,110,0.15);
+    }
+    .summary-row.total span:last-child { color: var(--gold); }
+
+    .promo-input-wrap {
+      display: flex;
+      margin: 1.5rem 0;
+      gap: 0;
+    }
+    .promo-input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      background: transparent;
+      border: 1px solid rgba(201,169,110,0.2);
+      border-right: none;
+      color: var(--champagne);
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      outline: none;
+    }
+    .promo-input::placeholder { color: rgba(201,169,110,0.3); }
+    .promo-btn {
+      padding: 0.7rem 1rem;
+      background: transparent;
+      border: 1px solid rgba(201,169,110,0.2);
+      color: var(--gold);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .promo-btn:hover { background: rgba(201,169,110,0.1); }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1rem;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+    .checkout-btn:hover { background: var(--champagne); }
+
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .continue-shopping:hover { color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .cart-section {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">VELUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html" class="active">Cart <span id="cart-count">0</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="section-label">Your Selection</p>
+  <h1 class="page-hero-title">Your <em>Cart</em></h1>
+  <p class="page-hero-sub">Review your pieces before checkout</p>
+</div>
+
+<!-- CART SECTION -->
+<section class="cart-section">
+
+  <!-- LEFT: CART ITEMS -->
+  <div class="cart-left">
+    <h2 class="cart-items-title">Cart Items (<span id="item-count">0</span>)</h2>
+    <div id="cartItemsContainer">
+      <!-- Items yahan JS se aayenge -->
+    </div>
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="order-summary">
+    <h3 class="summary-title">Order Summary</h3>
+
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span id="subtotal">PKR 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Shipping</span>
+      <span id="shipping">PKR 250</span>
+    </div>
+    <div class="summary-row">
+      <span>Discount</span>
+      <span id="discount">— PKR 0</span>
+    </div>
+    <div class="summary-row total">
+      <span>Total</span>
+      <span id="total">PKR 250</span>
+    </div>
+
+    <!-- PROMO CODE -->
+    <div class="promo-input-wrap">
+      <input type="text" class="promo-input" id="promoInput" placeholder="Promo code" />
+      <button class="promo-btn" onclick="applyPromo()">Apply</button>
+    </div>
+
+    <a href="checkout.html" class="checkout-btn" id="checkoutBtn">Proceed to Checkout</a>
+    <a href="collections.html" class="continue-shopping">← Continue Shopping</a>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">VELUR<span>E</span></p>
+      <p class="footer-tagline">Clothing that reveals who you are. Crafted with intention, worn with quiet confidence.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Collections</p>
+      <ul>
+        <li><a href="collections.html">New Arrivals</a></li>
+        <li><a href="collections.html">Evening Wear</a></li>
+        <li><a href="collections.html">Casual Luxe</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Support</p>
+      <ul>
+        <li><a href="contact.html">Shipping & Returns</a></li>
+        <li><a href="contact.html">Size Guide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velure. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const SHIPPING = 250;
+  let discountAmount = 0;
+
+  // ── CART RENDER ──
+  function renderCart() {
+    const cart = getCart();
+    const container = document.getElementById('cartItemsContainer');
+    const itemCount = document.getElementById('item-count');
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    itemCount.textContent = totalItems;
+
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div class="empty-cart-icon">◇</div>
+          <p class="empty-cart-text">Your cart is empty now</p>
+          <p class="empty-cart-sub">Add to cart if you like something</p>
+          <a href="collections.html" class="btn-primary">See Coleections</a>
+        </div>
+      `;
+      updateSummary(0);
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img">◇</div>
+        <div class="cart-item-details">
+          <p class="cart-item-category">Velure</p>
+          <p class="cart-item-name">${item.name}</p>
+          <p class="cart-item-price">PKR ${item.price.toLocaleString()}</p>
+          <div class="quantity-control">
+            <button class="qty-btn" onclick="changeQty('${item.id}', ${item.quantity - 1})">−</button>
+            <span class="qty-display">${item.quantity}</span>
+            <button class="qty-btn" onclick="changeQty('${item.id}', ${item.quantity + 1})">+</button>
+          </div>
+        </div>
+        <div class="cart-item-actions">
+          <p class="cart-item-total">PKR ${(item.price * item.quantity).toLocaleString()}</p>
+          <button class="remove-btn" onclick="removeItem('${item.id}')">Remove</button>
+        </div>
+      </div>
+    `).join('');
+
+    const subtotal = getCartTotal();
+    updateSummary(subtotal);
+  }
+
+  // ── SUMMARY UPDATE ──
+  function updateSummary(subtotal) {
+    const total = subtotal + SHIPPING - discountAmount;
+    document.getElementById('subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+    document.getElementById('shipping').textContent = subtotal === 0 ? 'PKR 0' : `PKR ${SHIPPING.toLocaleString()}`;
+    document.getElementById('discount').textContent = `— PKR ${discountAmount.toLocaleString()}`;
+    document.getElementById('total').textContent = `PKR ${(subtotal === 0 ? 0 : total).toLocaleString()}`;
+  }
+
+  // ── QUANTITY CHANGE ──
+  function changeQty(id, newQty) {
+    updateQuantity(id, newQty);
+    renderCart();
+  }
+
+  // ── REMOVE ITEM ──
+  function removeItem(id) {
+    removeFromCart(id);
+    renderCart();
+  }
+
+  // ── PROMO CODE ──
+  function applyPromo() {
+    const code = document.getElementById('promoInput').value.toUpperCase();
+    if (code === 'VELURE10') {
+      discountAmount = Math.floor(getCartTotal() * 0.1);
+      alert('Promo code applied! Got 10% discount  🎉');
+    } else if (code === 'WELCOME') {
+      discountAmount = 500;
+      alert('Welcome discount applied! PKR 500 off 🎉');
+    } else {
+      alert('This promo code is not correct.');
+      discountAmount = 0;
+    }
+    renderCart();
+  }
+
+  // Page load
+  renderCart();
+</script>
+</body>
+</html>

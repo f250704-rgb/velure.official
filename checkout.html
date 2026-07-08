@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Checkout — Velure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 10rem 3rem 4rem;
+      background: linear-gradient(135deg, #1a0f05 0%, #0d0d0d 60%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08), transparent 70%);
+    }
+    .page-hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 300;
+      color: var(--offwhite);
+      position: relative;
+    }
+    .page-hero-title em { font-style: italic; color: var(--champagne); }
+    .page-hero-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1rem;
+      letter-spacing: 0.08em;
+      position: relative;
+    }
+
+    /* ── STEPS ── */
+    .checkout-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 2rem 3rem;
+      background: var(--dark);
+      border-bottom: 1px solid rgba(201,169,110,0.1);
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .step.active { color: var(--gold); }
+    .step.done { color: var(--champagne); }
+    .step-num {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem;
+    }
+    .step.active .step-num {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+    }
+    .step.done .step-num {
+      background: transparent;
+      color: var(--champagne);
+      border-color: var(--champagne);
+    }
+    .step-line {
+      width: 60px; height: 1px;
+      background: rgba(201,169,110,0.2);
+      margin: 0 1rem;
+    }
+
+    /* ── CHECKOUT LAYOUT ── */
+    .checkout-section {
+      padding: 4rem 3rem;
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* ── FORM ── */
+    .form-block {
+      margin-bottom: 2.5rem;
+    }
+    .form-block-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(201,169,110,0.12);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .form-input,
+    .form-select {
+      padding: 0.8rem 1rem;
+      background: var(--card);
+      border: 1px solid rgba(201,169,110,0.15);
+      color: var(--champagne);
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-input::placeholder { color: rgba(201,169,110,0.3); }
+    .form-input:focus,
+    .form-select:focus { border-color: var(--gold); }
+    .form-select option { background: var(--card); color: var(--champagne); }
+
+    /* ── PAYMENT OPTIONS ── */
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid rgba(201,169,110,0.15);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .payment-option:hover { border-color: rgba(201,169,110,0.4); }
+    .payment-option.selected {
+      border-color: var(--gold);
+      background: rgba(201,169,110,0.05);
+    }
+    .payment-option input[type="radio"] { accent-color: var(--gold); }
+    .payment-option-label {
+      font-size: 0.82rem;
+      color: var(--champagne);
+    }
+    .payment-option-icon {
+      margin-left: auto;
+      font-size: 1.2rem;
+      opacity: 0.6;
+    }
+
+    /* Card fields */
+    .card-fields {
+      display: none;
+      margin-top: 1rem;
+    }
+    .card-fields.visible { display: block; }
+
+    /* ── ORDER SUMMARY ── */
+    .order-summary {
+      background: var(--card);
+      padding: 2rem;
+      position: sticky;
+      top: 6rem;
+    }
+    .summary-title {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.15);
+    }
+
+    /* Mini cart items */
+    .summary-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(201,169,110,0.08);
+    }
+    .summary-item-img {
+      width: 50px; height: 60px;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: rgba(201,169,110,0.3);
+      flex-shrink: 0;
+    }
+    .summary-item-name {
+      font-family: var(--serif);
+      font-size: 0.9rem;
+      color: var(--offwhite);
+      flex: 1;
+    }
+    .summary-item-qty {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .summary-item-price {
+      font-size: 0.85rem;
+      color: var(--champagne);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .summary-row.total {
+      font-family: var(--serif);
+      font-size: 1.2rem;
+      color: var(--champagne);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+      border-top: 1px solid rgba(201,169,110,0.15);
+    }
+    .summary-row.total span:last-child { color: var(--gold); }
+
+    .place-order-btn {
+      width: 100%;
+      padding: 1.1rem;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1.5rem;
+    }
+    .place-order-btn:hover { background: var(--champagne); }
+
+    .secure-badge {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ── SUCCESS MODAL ── */
+    .success-modal {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .success-modal.show { display: flex; }
+    .success-box {
+      background: var(--card);
+      border: 1px solid rgba(201,169,110,0.2);
+      padding: 3rem;
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+    }
+    .success-icon {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+    .success-title {
+      font-family: var(--serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--offwhite);
+      margin-bottom: 0.8rem;
+    }
+    .success-title em { font-style: italic; color: var(--champagne); }
+    .success-text {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .page-hero { padding: 8rem 1.5rem 3rem; }
+      .checkout-section {
+        grid-template-columns: 1fr;
+        padding: 2rem 1.5rem;
+      }
+      .form-row { grid-template-columns: 1fr; }
+      .checkout-steps { gap: 0; padding: 1.5rem; }
+      .step-line { width: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">VELUR<span>E</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="collections.html">Collections</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="cart.html">Cart <span id="cart-count">0</span></a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <p class="section-label">Almost There</p>
+  <h1 class="page-hero-title">Check<em>out</em></h1>
+  <p class="page-hero-sub">Complete your order below</p>
+</div>
+
+<!-- STEPS -->
+<div class="checkout-steps">
+  <div class="step done">
+    <div class="step-num">✓</div>
+    <span>Cart</span>
+  </div>
+  <div class="step-line"></div>
+  <div class="step active">
+    <div class="step-num">2</div>
+    <span>Checkout</span>
+  </div>
+  <div class="step-line"></div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <span>Confirmation</span>
+  </div>
+</div>
+
+<!-- CHECKOUT SECTION -->
+<section class="checkout-section">
+
+  <!-- LEFT: FORM -->
+  <div class="checkout-form">
+
+    <!-- CONTACT INFO -->
+    <div class="form-block">
+      <h3 class="form-block-title">Contact Information</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input type="text" class="form-input" id="firstName" placeholder="Aisha" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input type="text" class="form-input" id="lastName" placeholder="Khan" />
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="email" placeholder="aisha@email.com" />
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" id="phone" placeholder="0300-0000000" />
+        </div>
+      </div>
+    </div>
+
+    <!-- SHIPPING ADDRESS -->
+    <div class="form-block">
+      <h3 class="form-block-title">Shipping Address</h3>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Street Address</label>
+          <input type="text" class="form-input" id="address" placeholder="House #, Street, Area" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" class="form-input" id="city" placeholder="Karachi" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Province</label>
+          <select class="form-select" id="province">
+            <option value="">Select Province</option>
+            <option>Sindh</option>
+            <option>Punjab</option>
+            <option>KPK</option>
+            <option>Balochistan</option>
+            <option>Islamabad</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label class="form-label">Postal Code</label>
+          <input type="text" class="form-input" id="postal" placeholder="75000" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div class="form-block">
+      <h3 class="form-block-title">Payment Method</h3>
+      <div class="payment-options">
+
+        <div class="payment-option selected" onclick="selectPayment(this, 'cod')">
+          <input type="radio" name="payment" checked />
+          <span class="payment-option-label">Cash on Delivery</span>
+          <span class="payment-option-icon">💵</span>
+        </div>
+
+        <div class="payment-option" onclick="selectPayment(this, 'card')">
+          <input type="radio" name="payment" />
+          <span class="payment-option-label">Credit / Debit Card</span>
+          <span class="payment-option-icon">💳</span>
+        </div>
+
+        <div class="payment-option" onclick="selectPayment(this, 'easypaisa')">
+          <input type="radio" name="payment" />
+          <span class="payment-option-label">Easypaisa</span>
+          <span class="payment-option-icon">📱</span>
+        </div>
+
+        <div class="payment-option" onclick="selectPayment(this, 'jazzcash')">
+          <input type="radio" name="payment" />
+          <span class="payment-option-label">JazzCash</span>
+          <span class="payment-option-icon">📱</span>
+        </div>
+
+      </div>
+
+      <!-- Card Fields -->
+      <div class="card-fields" id="cardFields">
+        <div class="form-row full">
+          <div class="form-group">
+            <label class="form-label">Card Number</label>
+            <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" id="cardNumber" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry Date</label>
+            <input type="text" class="form-input" placeholder="MM/YY" maxlength="5" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input type="text" class="form-input" placeholder="123" maxlength="3" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="order-summary">
+    <h3 class="summary-title">Order Summary</h3>
+    <div id="summaryItems">
+      <!-- Items JS se aayenge -->
+    </div>
+    <div class="summary-row">
+      <span>Subtotal</span>
+      <span id="subtotal">PKR 0</span>
+    </div>
+    <div class="summary-row">
+      <span>Shipping</span>
+      <span>PKR 250</span>
+    </div>
+    <div class="summary-row total">
+      <span>Total</span>
+      <span id="total">PKR 250</span>
+    </div>
+    <button class="place-order-btn" onclick="placeOrder()">Place Order</button>
+    <p class="secure-badge">🔒 Secure & Safe Checkout</p>
+  </div>
+
+</section>
+
+<!-- SUCCESS MODAL -->
+<div class="success-modal" id="successModal">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h2 class="success-title">Order <em>Placed!</em></h2>
+    <p class="success-text">
+     Thank you! Your order has been placed successfully.<br>
+      We will deliver it within 5-6 working days.<br>
+     A confirmation email has been sent to you.
+    </p>
+    <a href="index.html" class="btn-primary">Return to Home.</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand-name">VELUR<span>E</span></p>
+      <p class="footer-tagline">Clothing that reveals who you are.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Help</p>
+      <ul>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="contact.html">Shipping Policy</a></li>
+        <li><a href="contact.html">Returns</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Shop</p>
+      <ul>
+        <li><a href="collections.html">Collections</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-title">Company</p>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Press</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Velure. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">Instagram</a>
+      <a href="#">Pinterest</a>
+      <a href="#">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script>
+  let selectedPayment = 'cod';
+
+  // ── RENDER SUMMARY ──
+  function renderSummary() {
+    const cart = getCart();
+    const container = document.getElementById('summaryItems');
+
+    if (cart.length === 0) {
+      container.innerHTML = '<p style="color:var(--muted);font-size:0.82rem;">Cart is empty</p>';
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="summary-item">
+        <div class="summary-item-img">◇</div>
+        <div class="summary-item-name">
+          ${item.name}
+          <div class="summary-item-qty">x${item.quantity}</div>
+        </div>
+        <div class="summary-item-price">PKR ${(item.price * item.quantity).toLocaleString()}</div>
+      </div>
+    `).join('');
+
+    const subtotal = getCartTotal();
+    const total = subtotal + 250;
+    document.getElementById('subtotal').textContent = `PKR ${subtotal.toLocaleString()}`;
+    document.getElementById('total').textContent = `PKR ${total.toLocaleString()}`;
+  }
+
+  // ── PAYMENT SELECT ──
+  function selectPayment(el, type) {
+    document.querySelectorAll('.payment-option').forEach(o => {
+      o.classList.remove('selected');
+      o.querySelector('input').checked = false;
+    });
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+    selectedPayment = type;
+
+    const cardFields = document.getElementById('cardFields');
+    cardFields.classList.toggle('visible', type === 'card');
+  }
+
+  // ── PLACE ORDER ──
+  function placeOrder() {
+    const firstName = document.getElementById('firstName').value;
+    const lastName  = document.getElementById('lastName').value;
+    const email     = document.getElementById('email').value;
+    const phone     = document.getElementById('phone').value;
+    const address   = document.getElementById('address').value;
+    const city      = document.getElementById('city').value;
+
+    if (!firstName || !lastName || !email || !phone || !address || !city) {
+      alert('Please fill all fields');
+      return;
+    }
+
+    const cart = getCart();
+    if (cart.length === 0) {
+      alert('Cart is empty! please add something first');
+      return;
+    }
+
+    // Success!
+    clearCart();
+    document.getElementById('successModal').classList.add('show');
+  }
+
+  // ── CARD NUMBER FORMAT ──
+  document.getElementById('cardNumber').addEventListener('input', function() {
+    let val = this.value.replace(/\D/g, '').substring(0, 16);
+    this.value = val.replace(/(.{4})/g, '$1 ').trim();
+  });
+
+  // Page load
+  renderSummary();
+</script>
+</body>
+</html>
