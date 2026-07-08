@@ -102,6 +102,9 @@
       letter-spacing: 0.15em; text-transform: uppercase;
       padding: 0.3rem 0.7rem;
     }
+    .badge-soldout {
+      background: #888 !important;
+    }
     .product-info { padding: 1.2rem; }
     .product-category {
       font-size: 0.62rem;
@@ -115,6 +118,7 @@
       font-size: 1.1rem;
       color: var(--offwhite);
       margin-bottom: 0.5rem;
+      text-transform: capitalize;
     }
     .product-price { font-size: 0.88rem; color: var(--champagne); }
     .old-price {
@@ -136,6 +140,10 @@
       cursor: pointer; transition: background 0.2s;
     }
     .add-cart-btn:hover { background: var(--champagne); }
+    .add-cart-btn:disabled {
+      background: #555;
+      cursor: not-allowed;
+    }
     .wishlist-btn {
       padding: 0.7rem 1rem;
       border: 1px solid rgba(201,169,110,0.3);
@@ -254,243 +262,38 @@
 
 // ═══════════════════════════════════════════
 // ✏️ SIRF YAHAN PRODUCTS ADD/EDIT KARO
+// Category options:
+// evening / casual / formal / summer / accessories
 // ═══════════════════════════════════════════
 const products = [
-  {
-    id: 'p1',
-    name: 'Obsidian Drape Gown',
-    category: 'evening',
-    price: 18500,
-    oldPrice: null,
-    image: 'images/product1.jpg',
-    badge: 'New'
-  },
-  {
-    id: 'p2',
-    name: 'Ivory Silk Blouse',
-    category: 'casual',
-    price: 8900,
-    oldPrice: null,
-    image: 'images/product2.jpg',
-    badge: 'Bestseller'
-  },
-  {
-    id: 'p3',
-    name: 'Dusk Tailored Blazer',
-    category: 'formal',
-    price: 12500,
-    oldPrice: 15000,
-    image: 'images/product3.jpg',
-    badge: null
-  },
-  {
-    id: 'p4',
-    name: 'Velvet Resort Dress',
-    category: 'summer',
-    price: 11200,
-    oldPrice: null,
-    image: 'images/product4.jpg',
-    badge: 'New'
-  },
-  {
-    id: 'p5',
-    name: 'Golden Hour Clutch',
-    category: 'accessories',
-    price: 6500,
-    oldPrice: null,
-    image: 'images/product5.jpg',
-    badge: null
-  },
-  {
-    id: 'p6',
-    name: 'Noir Evening Coat',
-    category: 'evening',
-    price: 22000,
-    oldPrice: null,
-    image: 'images/product6.jpg',
-    badge: 'Limited'
-  },
-  {
-    id: 'p7',
-    name: 'Champagne Linen Set',
-    category: 'casual',
-    price: 13800,
-    oldPrice: null,
-    image: 'images/product7.jpg',
-    badge: null
-  },
-  {
-    id: 'p8',
-    name: 'Velure Signature Suit',
-    category: 'formal',
-    price: 28500,
-    oldPrice: null,
-    image: 'images/product8.jpg',
-    badge: 'Bestseller'
-  },
-  {
-    id: 'p9',
-    name: 'Velure Silk Scarf',
-    category: 'accessories',
-    price: 4200,
-    oldPrice: null,
-    image: 'images/product9.jpg',
-    badge: null
-  },
-  {
-    id: 'p10',
-    name: 'Saffron Kurta Set',
-    category: 'summer',
-    price: 9800,
-    oldPrice: null,
-    image: 'images/product10.jpg',
-    badge: 'New'
-  },
-  {
-    id: 'p11',
-    name: 'Pearl Formal Gown',
-    category: 'formal',
-    price: 26500,
-    oldPrice: 32000,
-    image: 'images/product11.jpg',
-    badge: 'Limited'
-  },
-  {
-    id: 'p12',
-    name: 'Emerald Kurta',
-    category: 'casual',
-    price: 10000,
-    oldPrice: null,
-    image: 'images/product12.jpg',
-    badge: 'New'
-  },
-  {
-    id: 'p13',
-    name: 'Rose Evening Suit',
-    category: 'evening',
-    price: 11000,
-    oldPrice: null,
-    image: 'images/product13.jpg',
-    badge: null
-  },
-  {
-    id: 'p14',
-    name: 'Midnight Blue Dress',
-    category: 'formal',
-    price: 15500,
-    oldPrice: 18000,
-    image: 'images/product14.jpg',
-    badge: 'New'
-  },
-  {
-    id: 'p15',
-    name: 'Blush Summer Set',
-    category: 'summer',
-    price: 8500,
-    oldPrice: null,
-    image: 'images/product15.jpg',
-    badge: null
-  },
-{
-  id: 'p16',
-  name: 'lawn 3 piece',
-  category: 'evening',
-  price: 18000,
-  oldPrice: null,
-  image: 'images/product16.jpg',
-  badge: 'sold out'
-},
-{
-  id: 'p17',
-  name: 'lawn 2 piece',
-  category: 'Casual Luxe',
-  price: 12000,
-  oldPrice: null,
-  image: 'images/product17.jpg',
-  badge: 'limited'
-},
-{
-  id: 'p18',
-  name: 'lawn 2 piece',
-  category: 'Formal',
-  price: 16000,
-  oldPrice: null,
-  image: 'images/product18.jpg',
-  badge: 'New'
-},
-{
-  id: 'p19',
-  name: 'lawn 3 piece',
-  category: 'Formal',
-  price: 12000,
-  oldPrice: null,
-  image: 'images/product19.jpg',
-  badge: 'limited'
-},
-{
-  id: 'p20',
-  name: 'cotton 2 piece',
-  category: 'Formal',
-  price: 11000,
-  oldPrice: null,
-  image: 'images/product20.jpg',
-  badge: 'New'
-},
-{
-  id: 'p21',
-  name: 'khadar 2 piece',
-  category: 'Formal',
-  price: 12000,
-  oldPrice: null,
-  image: 'images/product21.jpg',
-  badge: 'New'
-},
-{
-  id: 'p22',
-  name: 'lawn 3 piece',
-  category: 'Formal',
-  price: 17000,
-  oldPrice: null,
-  image: 'images/product22.jpg',
-  badge: 'New'
-},
-{
-  id: 'p23',
-  name: 'lawn embroided 2 piece',
-  category: 'Formal',
-  price: 16000,
-  oldPrice: null,
-  image: 'images/product23.jpg',
-  badge: 'New'
-},
-{
-  id: 'p24',
-  name: 'lawn 2 piece',
-  category: 'Formal',
-  price: 16000,
-  oldPrice: null,
-  image: 'images/product24.jpg',
-  badge: 'New'
-},
-{
-  id: 'p25',
-  name: 'silk 2 piece',
-  category: 'Formal',
-  price: 14000,
-  oldPrice: null,
-  image: 'images/product25.jpg',
-  badge: 'New'
-},
+  { id:'p1',  name:'Obsidian Drape Gown',      category:'evening',     price:18500, oldPrice:null,  image:'images/product1.jpg',  badge:'New'      },
+  { id:'p2',  name:'Ivory Silk Blouse',         category:'casual',      price:8900,  oldPrice:null,  image:'images/product2.jpg',  badge:'Bestseller'},
+  { id:'p3',  name:'Dusk Tailored Blazer',      category:'formal',      price:12500, oldPrice:15000, image:'images/product3.jpg',  badge:null       },
+  { id:'p4',  name:'Velvet Resort Dress',       category:'summer',      price:11200, oldPrice:null,  image:'images/product4.jpg',  badge:'New'      },
+  { id:'p5',  name:'Golden Hour Clutch',        category:'accessories', price:6500,  oldPrice:null,  image:'images/product5.jpg',  badge:null       },
+  { id:'p6',  name:'Noir Evening Coat',         category:'evening',     price:22000, oldPrice:null,  image:'images/product6.jpg',  badge:'Limited'  },
+  { id:'p7',  name:'Champagne Linen Set',       category:'casual',      price:13800, oldPrice:null,  image:'images/product7.jpg',  badge:null       },
+  { id:'p8',  name:'Velure Signature Suit',     category:'formal',      price:28500, oldPrice:null,  image:'images/product8.jpg',  badge:'Bestseller'},
+  { id:'p9',  name:'Velure Silk Scarf',         category:'accessories', price:4200,  oldPrice:null,  image:'images/product9.jpg',  badge:null       },
+  { id:'p10', name:'Saffron Kurta Set',         category:'summer',      price:9800,  oldPrice:null,  image:'images/product10.jpg', badge:'New'      },
+  { id:'p11', name:'Pearl Formal Gown',         category:'formal',      price:26500, oldPrice:32000, image:'images/product11.jpg', badge:'Limited'  },
+  { id:'p12', name:'Emerald Kurta',             category:'casual',      price:10000, oldPrice:null,  image:'images/product12.jpg', badge:'New'      },
+  { id:'p13', name:'Rose Evening Suit',         category:'evening',     price:11000, oldPrice:null,  image:'images/product13.jpg', badge:null       },
+  { id:'p14', name:'Midnight Blue Dress',       category:'formal',      price:15500, oldPrice:18000, image:'images/product14.jpg', badge:'New'      },
+  { id:'p15', name:'Blush Summer Set',          category:'summer',      price:8500,  oldPrice:null,  image:'images/product15.jpg', badge:null       },
+  { id:'p16', name:'Lawn 3 Piece',              category:'evening',     price:18000, oldPrice:null,  image:'images/product16.jpg', badge:'Sold Out' },
+  { id:'p17', name:'Lawn 2 Piece',              category:'casual',      price:12000, oldPrice:null,  image:'images/product17.jpg', badge:'Limited'  },
+  { id:'p18', name:'Lawn 2 Piece',              category:'formal',      price:16000, oldPrice:null,  image:'images/product18.jpg', badge:'New'      },
+  { id:'p19', name:'Lawn 3 Piece',              category:'formal',      price:12000, oldPrice:null,  image:'images/product19.jpg', badge:'Limited'  },
+  { id:'p20', name:'Cotton 2 Piece',            category:'formal',      price:11000, oldPrice:null,  image:'images/product20.jpg', badge:'New'      },
+  { id:'p21', name:'Khadar 2 Piece',            category:'formal',      price:12000, oldPrice:null,  image:'images/product21.jpg', badge:'New'      },
+  { id:'p22', name:'Lawn 3 Piece',              category:'formal',      price:17000, oldPrice:null,  image:'images/product22.jpg', badge:'New'      },
+  { id:'p23', name:'Lawn Embroidered 2 Piece',  category:'formal',      price:16000, oldPrice:null,  image:'images/product23.jpg', badge:'New'      },
+  { id:'p24', name:'Lawn 2 Piece',              category:'formal',      price:16000, oldPrice:null,  image:'images/product24.jpg', badge:'New'      },
+  { id:'p25', name:'Silk 2 Piece',              category:'formal',      price:14000, oldPrice:null,  image:'images/product25.jpg', badge:'New'      },
+
   // ── NAI PRODUCT ADD KARNI HO TO YAHAN COPY PASTE KARO ──
-  // {
-  //   id: 'p16',
-  //   name: 'Apna Product Naam',
-  //   category: 'evening',   // evening/casual/formal/summer/accessories
-  //   price: 12000,
-  //   oldPrice: null,        // Sale price ho to purana price likho, nahi to null
-  //   image: 'images/product16.jpg',
-  //   badge: 'New'           // New/Bestseller/Limited ya null
-  // },
+  // { id:'p26', name:'Product Name', category:'formal', price:10000, oldPrice:null, image:'images/product26.jpg', badge:'New' },
 
 ];
 // ═══════════════════════════════════════════
@@ -507,39 +310,47 @@ function renderProducts(filter = 'all') {
     return;
   }
 
-  grid.innerHTML = filtered.map(p => `
-<div class="product-card" data-category="${p.category}" onclick="window.location='product.html?id=${p.id}'">
-      <div class="product-img-wrap">
-        <img src="${p.image}" alt="${p.name}"
-             onerror="this.style.display='none';this.parentElement.style.background='#1a1a1a';this.parentElement.style.minHeight='300px'"/>
-        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+  grid.innerHTML = filtered.map(p => {
+    const isSoldOut = p.badge && p.badge.toLowerCase() === 'sold out';
+    const badgeClass = isSoldOut ? 'product-badge badge-soldout' : 'product-badge';
+    return `
+      <div class="product-card"
+           data-category="${p.category}"
+           onclick="window.location='product.html?id=${p.id}'">
+        <div class="product-img-wrap">
+          <img src="${p.image}" alt="${p.name}"
+               onerror="this.style.display='none';this.parentElement.style.background='#1a1a1a';this.parentElement.style.minHeight='300px'"/>
+          ${p.badge ? `<span class="${badgeClass}">${p.badge}</span>` : ''}
+        </div>
+        <div class="product-info">
+          <p class="product-category">${getCategoryLabel(p.category)}</p>
+          <p class="product-name">${p.name}</p>
+          <p class="product-price">
+            ${p.oldPrice ? `<span class="old-price">PKR ${p.oldPrice.toLocaleString()}</span>` : ''}
+            PKR ${p.price.toLocaleString()}
+          </p>
+        </div>
+        <div class="product-actions">
+          <button class="add-cart-btn"
+            ${isSoldOut ? 'disabled' : ''}
+            onclick="event.stopPropagation();addToCart('${p.id}','${p.name}',${p.price},'${p.image}')">
+            ${isSoldOut ? 'Sold Out' : 'Add to Cart'}
+          </button>
+          <button class="wishlist-btn"
+            onclick="event.stopPropagation()">♡</button>
+        </div>
       </div>
-      <div class="product-info">
-        <p class="product-category">${getCategoryLabel(p.category)}</p>
-        <p class="product-name">${p.name}</p>
-        <p class="product-price">
-          ${p.oldPrice ? `<span class="old-price">PKR ${p.oldPrice.toLocaleString()}</span>` : ''}
-          PKR ${p.price.toLocaleString()}
-        </p>
-      </div>
-      <div class="product-actions">
-        <button class="add-cart-btn"
-          onclick="addToCart('${p.id}', '${p.name}', ${p.price}, '${p.image}')">
-          Add to Cart
-        </button>
-        <button class="wishlist-btn">♡</button>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 // Category label
 function getCategoryLabel(cat) {
   const labels = {
-    evening: 'Evening Wear',
-    casual: 'Casual Luxe',
-    formal: 'Formal',
-    summer: 'Summer',
+    evening:     'Evening Wear',
+    casual:      'Casual Luxe',
+    formal:      'Formal',
+    summer:      'Summer',
     accessories: 'Accessories'
   };
   return labels[cat] || cat;
